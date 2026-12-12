@@ -24,7 +24,7 @@ Example:
 require("tulirb")
 
 # Exponential Moving Average
-Tulirb.ema([[1.2, 1.5, 1, 1.8]], period: 5) # => [[1.2, 1.35, 1.175, 1.4875]]
+Tulirb.ema([[1.2, 1.5, 1, 1.8]], period: 3) # => [[1.2, 1.35, 1.175, 1.4875]]
 
 # Stochastic Oscillator
 Tulirb.stoch(
@@ -44,7 +44,7 @@ Find documentation for all indicator functions [here](https://www.rubydoc.info/g
 
 ## Development
 
-After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake` to compile the C extension, detect memory leaks in the C extension, and run tests. [AddressSanitizer](https://github.com/google/sanitizers/wiki/addresssanitizer) is used to detect leaks and other memory issues in the C extension but it is not available for some operating systems and CPU architectures. I recommend running the `rake` command with Docker for a Linux environment. A Dockerfile and docker-compose.yml file are in the root directory to help with this. You can run `rake` with Docker by executing:
+After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake` to compile the C extension, detect memory leaks in the C extension, and run tests. [AddressSanitizer](https://github.com/google/sanitizers/wiki/addresssanitizer) is used to detect leaks and other memory issues in the C extension. This check only runs on Linux, where leaks can be detected from Ruby 3.3, and is skipped on other operating systems, so I recommend running the `rake` command with Docker for a Linux environment. A Dockerfile and docker-compose.yml file are in the root directory to help with this. You can run `rake` with Docker by executing:
 
     $ docker compose run tulirb rake
 

@@ -3,8 +3,6 @@
 
 #include "ruby.h"
 
-#endif /* TULIRB_H */
-
 #define TI_REAL double
 
 #define TI_INDICATOR_COUNT 104 /* Total number of indicators. */
@@ -1433,3 +1431,5 @@ const ti_indicator_info *ti_find_indicator(const char *name)
   }
   return 0;
 }
+
+#endif /* TULIRB_H */
