@@ -39,8 +39,13 @@ Tulirb.stoch(
 ) # => [[650, 720.2020202020201, 120.20202020202017], [480.80808080808083, 690.0673400673401, 496.80134680134677]]
 ```
 
+All inputs of an indicator must be arrays of numbers of the same size. A method returns `nil` when the inputs are shorter than what the indicator needs for the given options (e.g. 2 values with `period: 5`). It raises:
+
+- `TypeError` when `inputs` is not a 2d array, or when an input value or an option is not a number.
+- `ArgumentError` when the number of inputs is wrong, the inputs have different sizes, or the options are invalid for the indicator (e.g. `period: 0`).
+
 ## Documentation
-Find documentation for all indicator functions [here](https://www.rubydoc.info/github/ozone4real/tulirb/main/Tulirb). Information about the input and option parameters for each indicator is also available in the `Tulirb::INDICATORS_INFO` hash.
+Find documentation for all indicator functions [here](https://www.rubydoc.info/github/ozone4real/tulirb/main/Tulirb). Information about the inputs, options and outputs of each indicator, in the order they are expected and returned, is also available in the `Tulirb::INDICATORS_INFO` hash.
 
 ## Development
 

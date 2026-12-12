@@ -1,6 +1,7 @@
 #include "tulirb.h"
 
 #include <limits.h>
+#include <math.h>
 
 static VALUE ti_wrapper(VALUE inputs, VALUE opts, const char *indicator_name)
 {
@@ -28,9 +29,25 @@ static VALUE ti_wrapper(VALUE inputs, VALUE opts, const char *indicator_name)
   // and the working buffer is allocated with ALLOCV_N (see below).
   TI_REAL options[TI_MAXINDPARAMS];
   for (int i = 0; i < indicator->options; i++)
-    options[i] = NUM2DBL(rb_ary_entry(opts, i));
+  {
+    const double option = NUM2DBL(rb_ary_entry(opts, i));
+    // The indicators cast their options to int, which is undefined behaviour
+    // for NaN, Infinity and anything outside the range of an int.
+    if (!isfinite(option) || option > INT_MAX || option < INT_MIN)
+    {
+      rb_raise(rb_eArgError, "Invalid value for option: %s", indicator->option_names[i]);
+    }
+    options[i] = option;
+  }
 
+  // A negative start means the indicator would produce more values than it is
+  // given and read before the beginning of its inputs. No valid combination
+  // of options does that.
   const int start = indicator->start(options);
+  if (start < 0)
+  {
+    rb_raise(rb_eArgError, "The combination of option values is invalid");
+  }
 
   VALUE entries[TI_MAXINDPARAMS];
   long size = 0;
@@ -628,38 +645,43 @@ static VALUE rb_tulip_zlema(VALUE self, VALUE inputs, VALUE opts)
   return ti_wrapper(inputs, opts, "zlema");
 }
 
-static inline VALUE parameterize(char *str)
+static VALUE parameterize(char *str)
 {
-  return rb_funcall(rb_str_new2(str), rb_intern("gsub"), 2, rb_str_new2(" "), rb_str_new2("_"));
+  VALUE name = rb_funcall(rb_str_new2(str), rb_intern("gsub"), 2, rb_str_new2(" "), rb_str_new2("_"));
+  return rb_obj_freeze(name);
 }
 
-static inline VALUE rb_indicators_info(void)
+static VALUE names_ary(char *const *names, int count)
+{
+  VALUE ary = rb_ary_new_capa(count);
+  for (int i = 0; i < count; i++)
+  {
+    rb_ary_push(ary, parameterize(names[i]));
+  }
+  return rb_obj_freeze(ary);
+}
+
+static VALUE rb_indicators_info(void)
 {
   VALUE ret = rb_hash_new();
   for (size_t i = 0; i < TI_INDICATOR_COUNT; i++)
   {
     VALUE indicators_hash = rb_hash_new();
-    const ti_indicator_info indicator = ti_indicators[i];
-    VALUE opts_ary = rb_ary_new();
-    VALUE input_names_ary = rb_ary_new();
+    const ti_indicator_info *indicator = &ti_indicators[i];
 
-    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("full_name")), rb_str_new2(indicator.full_name));
-    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("inputs")), INT2NUM(indicator.inputs));
-    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("outputs")), INT2NUM(indicator.outputs));
-    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("options")), opts_ary);
-    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("input_names")), input_names_ary);
-    for (int i = 0; i < indicator.options; i++)
-    {
-      rb_ary_push(opts_ary, parameterize(indicator.option_names[i]));
-    };
-    for (int i = 0; i < indicator.inputs; i++)
-    {
-      rb_ary_push(input_names_ary, parameterize(indicator.input_names[i]));
-    };
-    rb_hash_aset(ret, ID2SYM(rb_intern(indicator.name)), indicators_hash);
+    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("full_name")), rb_obj_freeze(rb_str_new2(indicator->full_name)));
+    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("inputs")), INT2NUM(indicator->inputs));
+    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("outputs")), INT2NUM(indicator->outputs));
+    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("options")),
+                 names_ary(indicator->option_names, indicator->options));
+    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("input_names")),
+                 names_ary(indicator->input_names, indicator->inputs));
+    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("output_names")),
+                 names_ary(indicator->output_names, indicator->outputs));
+    rb_hash_aset(ret, ID2SYM(rb_intern(indicator->name)), rb_obj_freeze(indicators_hash));
   }
   return rb_obj_freeze(ret);
-};
+}
 
 void Init_tulirb(void)
 {

@@ -33,6 +33,23 @@ class TestTulirb < Minitest::Test
     end
   end
 
+  def test_indicators_info_hash_deeply_immutable
+    Tulirb::INDICATORS_INFO.each_value do |info|
+      assert_predicate(info, :frozen?)
+      info.each_value { |value| assert_predicate(value, :frozen?) }
+      names = info.values_at(:options, :input_names, :output_names).flatten
+      names.each { |name| assert_predicate(name, :frozen?) }
+    end
+  end
+
+  def test_indicators_info_names_match_counts
+    Tulirb::INDICATORS_INFO.each_value do |info|
+      assert_equal(info[:inputs], info[:input_names].size)
+      assert_equal(info[:outputs], info[:output_names].size)
+    end
+    assert_equal(%w[macd macd_signal macd_histogram], Tulirb::INDICATORS_INFO[:macd][:output_names])
+  end
+
   def test_large_inputs
     input = Array.new(5_000) { |i| (i % 97) + 0.5 }
     expected = input.each_cons(20).map { |window| window.sum / 20 }
@@ -76,10 +93,22 @@ class TestTulirb < Minitest::Test
     assert_raises(TypeError) { Tulirb.sma([[1, 2, 3]], period: "2") }
   end
 
+  def test_raises_when_options_are_not_finite_or_out_of_range
+    [Float::NAN, Float::INFINITY, -Float::INFINITY, 2**40, -(2**40)].each do |period|
+      assert_raises(ArgumentError) { Tulirb.sma([[1, 2, 3]], period: period) }
+    end
+  end
+
   def test_raises_when_options_are_invalid
     assert_raises(ArgumentError) { Tulirb.sma([[1, 2, 3]], period: 0) }
     assert_raises(ArgumentError) { Tulirb.sma([[1, 2, 3]], period: -1) }
     assert_raises(ArgumentError) { Tulirb.macd([(1..40).to_a], short_period: 26, long_period: 12, signal_period: 9) }
+  end
+
+  def test_raises_when_options_give_a_negative_lookback
+    assert_raises(ArgumentError) { Tulirb.zlema([[10, 11, 12]], period: 1) }
+    assert_raises(ArgumentError) { Tulirb.zlema([[10, 11, 12]], period: 2) }
+    assert_equal([[10.0, 11.0, 12.0]], Tulirb.zlema([[10, 11, 12]], period: 3))
   end
 
   private
