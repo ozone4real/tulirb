@@ -3,9 +3,7 @@
 require("tulirb")
 require("active_support/core_ext/string")
 
-file = File.open("code_output.rb", "a+")
-
-file.write("class << self\n")
+output = ["class << self\n"]
 
 Tulirb::INDICATORS_INFO.each do |k, v|
   kwargs = v[:options].map { |o| "#{o}:" }.join(", ")
@@ -22,8 +20,8 @@ Tulirb::INDICATORS_INFO.each do |k, v|
     end
 
   RUBY
-  file.write(func)
+  output << func
 end
 
-file.write("end")
-file.close
+output << "end"
+File.open("code_output.rb", "a+") { |file| file.write(output.join) }
