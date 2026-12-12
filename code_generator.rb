@@ -13,7 +13,7 @@ Tulirb::INDICATORS_INFO.each do |k, v|
   func = <<~RUBY
     # #{v[:full_name]}.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs. #{options_doc}
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/#{k})
     def #{k}(inputs#{kwargs})
       super(inputs, [#{v[:options].join(", ")}])

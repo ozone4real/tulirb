@@ -10,7 +10,7 @@ module Tulirb
   class << self
     # Vector Absolute Value.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/abs)
     def abs(inputs)
       super(inputs, [])
@@ -18,7 +18,7 @@ module Tulirb
 
     # Vector Arccosine.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/acos)
     def acos(inputs)
       super(inputs, [])
@@ -26,7 +26,7 @@ module Tulirb
 
     # Accumulation/Distribution Line.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/ad)
     def ad(inputs)
       super(inputs, [])
@@ -34,7 +34,7 @@ module Tulirb
 
     # Vector Addition.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/add)
     def add(inputs)
       super(inputs, [])
@@ -44,7 +44,7 @@ module Tulirb
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param short_period [Numeric] Short Period.
     # @param long_period [Numeric] Long Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/adosc)
     def adosc(inputs, short_period:, long_period:)
       super(inputs, [short_period, long_period])
@@ -53,7 +53,7 @@ module Tulirb
     # Average Directional Movement Index.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/adx)
     def adx(inputs, period:)
       super(inputs, [period])
@@ -62,7 +62,7 @@ module Tulirb
     # Average Directional Movement Rating.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/adxr)
     def adxr(inputs, period:)
       super(inputs, [period])
@@ -70,7 +70,7 @@ module Tulirb
 
     # Awesome Oscillator.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/ao)
     def ao(inputs)
       super(inputs, [])
@@ -80,7 +80,7 @@ module Tulirb
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param short_period [Numeric] Short Period.
     # @param long_period [Numeric] Long Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/apo)
     def apo(inputs, short_period:, long_period:)
       super(inputs, [short_period, long_period])
@@ -89,7 +89,7 @@ module Tulirb
     # Aroon.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/aroon)
     def aroon(inputs, period:)
       super(inputs, [period])
@@ -98,7 +98,7 @@ module Tulirb
     # Aroon Oscillator.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/aroonosc)
     def aroonosc(inputs, period:)
       super(inputs, [period])
@@ -106,7 +106,7 @@ module Tulirb
 
     # Vector Arcsine.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/asin)
     def asin(inputs)
       super(inputs, [])
@@ -114,7 +114,7 @@ module Tulirb
 
     # Vector Arctangent.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/atan)
     def atan(inputs)
       super(inputs, [])
@@ -123,7 +123,7 @@ module Tulirb
     # Average True Range.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/atr)
     def atr(inputs, period:)
       super(inputs, [period])
@@ -131,7 +131,7 @@ module Tulirb
 
     # Average Price.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/avgprice)
     def avgprice(inputs)
       super(inputs, [])
@@ -141,7 +141,7 @@ module Tulirb
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
     # @param stddev [Numeric] Stddev.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/bbands)
     def bbands(inputs, period:, stddev:)
       super(inputs, [period, stddev])
@@ -149,7 +149,7 @@ module Tulirb
 
     # Balance of Power.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/bop)
     def bop(inputs)
       super(inputs, [])
@@ -158,7 +158,7 @@ module Tulirb
     # Commodity Channel Index.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/cci)
     def cci(inputs, period:)
       super(inputs, [period])
@@ -166,7 +166,7 @@ module Tulirb
 
     # Vector Ceiling.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/ceil)
     def ceil(inputs)
       super(inputs, [])
@@ -175,7 +175,7 @@ module Tulirb
     # Chande Momentum Oscillator.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/cmo)
     def cmo(inputs, period:)
       super(inputs, [period])
@@ -183,7 +183,7 @@ module Tulirb
 
     # Vector Cosine.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/cos)
     def cos(inputs)
       super(inputs, [])
@@ -191,7 +191,7 @@ module Tulirb
 
     # Vector Hyperbolic Cosine.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/cosh)
     def cosh(inputs)
       super(inputs, [])
@@ -199,7 +199,7 @@ module Tulirb
 
     # Crossany.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/crossany)
     def crossany(inputs)
       super(inputs, [])
@@ -207,7 +207,7 @@ module Tulirb
 
     # Crossover.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/crossover)
     def crossover(inputs)
       super(inputs, [])
@@ -216,7 +216,7 @@ module Tulirb
     # Chaikins Volatility.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/cvi)
     def cvi(inputs, period:)
       super(inputs, [period])
@@ -225,7 +225,7 @@ module Tulirb
     # Linear Decay.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/decay)
     def decay(inputs, period:)
       super(inputs, [period])
@@ -234,7 +234,7 @@ module Tulirb
     # Double Exponential Moving Average.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/dema)
     def dema(inputs, period:)
       super(inputs, [period])
@@ -243,7 +243,7 @@ module Tulirb
     # Directional Indicator.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/di)
     def di(inputs, period:)
       super(inputs, [period])
@@ -251,7 +251,7 @@ module Tulirb
 
     # Vector Division.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/div)
     def div(inputs)
       super(inputs, [])
@@ -260,7 +260,7 @@ module Tulirb
     # Directional Movement.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/dm)
     def dm(inputs, period:)
       super(inputs, [period])
@@ -269,7 +269,7 @@ module Tulirb
     # Detrended Price Oscillator.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/dpo)
     def dpo(inputs, period:)
       super(inputs, [period])
@@ -278,7 +278,7 @@ module Tulirb
     # Directional Movement Index.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/dx)
     def dx(inputs, period:)
       super(inputs, [period])
@@ -287,7 +287,7 @@ module Tulirb
     # Exponential Decay.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/edecay)
     def edecay(inputs, period:)
       super(inputs, [period])
@@ -296,7 +296,7 @@ module Tulirb
     # Exponential Moving Average.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/ema)
     def ema(inputs, period:)
       super(inputs, [period])
@@ -304,7 +304,7 @@ module Tulirb
 
     # Ease of Movement.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/emv)
     def emv(inputs)
       super(inputs, [])
@@ -312,7 +312,7 @@ module Tulirb
 
     # Vector Exponential.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/exp)
     def exp(inputs)
       super(inputs, [])
@@ -321,7 +321,7 @@ module Tulirb
     # Fisher Transform.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/fisher)
     def fisher(inputs, period:)
       super(inputs, [period])
@@ -329,7 +329,7 @@ module Tulirb
 
     # Vector Floor.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/floor)
     def floor(inputs)
       super(inputs, [])
@@ -338,7 +338,7 @@ module Tulirb
     # Forecast Oscillator.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/fosc)
     def fosc(inputs, period:)
       super(inputs, [period])
@@ -347,7 +347,7 @@ module Tulirb
     # Hull Moving Average.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/hma)
     def hma(inputs, period:)
       super(inputs, [period])
@@ -356,7 +356,7 @@ module Tulirb
     # Kaufman Adaptive Moving Average.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/kama)
     def kama(inputs, period:)
       super(inputs, [period])
@@ -366,7 +366,7 @@ module Tulirb
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param short_period [Numeric] Short Period.
     # @param long_period [Numeric] Long Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/kvo)
     def kvo(inputs, short_period:, long_period:)
       super(inputs, [short_period, long_period])
@@ -375,7 +375,7 @@ module Tulirb
     # Lag.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/lag)
     def lag(inputs, period:)
       super(inputs, [period])
@@ -384,7 +384,7 @@ module Tulirb
     # Linear Regression.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/linreg)
     def linreg(inputs, period:)
       super(inputs, [period])
@@ -393,7 +393,7 @@ module Tulirb
     # Linear Regression Intercept.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/linregintercept)
     def linregintercept(inputs, period:)
       super(inputs, [period])
@@ -402,7 +402,7 @@ module Tulirb
     # Linear Regression Slope.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/linregslope)
     def linregslope(inputs, period:)
       super(inputs, [period])
@@ -410,7 +410,7 @@ module Tulirb
 
     # Vector Natural Log.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/ln)
     def ln(inputs)
       super(inputs, [])
@@ -418,7 +418,7 @@ module Tulirb
 
     # Vector Base-10 Log.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/log10)
     def log10(inputs)
       super(inputs, [])
@@ -429,7 +429,7 @@ module Tulirb
     # @param short_period [Numeric] Short Period.
     # @param long_period [Numeric] Long Period.
     # @param signal_period [Numeric] Signal Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/macd)
     def macd(inputs, short_period:, long_period:, signal_period:)
       super(inputs, [short_period, long_period, signal_period])
@@ -437,7 +437,7 @@ module Tulirb
 
     # Market Facilitation Index.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/marketfi)
     def marketfi(inputs)
       super(inputs, [])
@@ -446,7 +446,7 @@ module Tulirb
     # Mass Index.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/mass)
     def mass(inputs, period:)
       super(inputs, [period])
@@ -455,7 +455,7 @@ module Tulirb
     # Maximum In Period.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/max)
     def max(inputs, period:)
       super(inputs, [period])
@@ -464,7 +464,7 @@ module Tulirb
     # Mean Deviation Over Period.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/md)
     def md(inputs, period:)
       super(inputs, [period])
@@ -472,7 +472,7 @@ module Tulirb
 
     # Median Price.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/medprice)
     def medprice(inputs)
       super(inputs, [])
@@ -481,7 +481,7 @@ module Tulirb
     # Money Flow Index.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/mfi)
     def mfi(inputs, period:)
       super(inputs, [period])
@@ -490,7 +490,7 @@ module Tulirb
     # Minimum In Period.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/min)
     def min(inputs, period:)
       super(inputs, [period])
@@ -499,7 +499,7 @@ module Tulirb
     # Momentum.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/mom)
     def mom(inputs, period:)
       super(inputs, [period])
@@ -508,7 +508,7 @@ module Tulirb
     # Mesa Sine Wave.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/msw)
     def msw(inputs, period:)
       super(inputs, [period])
@@ -516,7 +516,7 @@ module Tulirb
 
     # Vector Multiplication.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/mul)
     def mul(inputs)
       super(inputs, [])
@@ -525,7 +525,7 @@ module Tulirb
     # Normalized Average True Range.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/natr)
     def natr(inputs, period:)
       super(inputs, [period])
@@ -533,7 +533,7 @@ module Tulirb
 
     # Negative Volume Index.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/nvi)
     def nvi(inputs)
       super(inputs, [])
@@ -541,7 +541,7 @@ module Tulirb
 
     # On Balance Volume.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/obv)
     def obv(inputs)
       super(inputs, [])
@@ -551,7 +551,7 @@ module Tulirb
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param short_period [Numeric] Short Period.
     # @param long_period [Numeric] Long Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/ppo)
     def ppo(inputs, short_period:, long_period:)
       super(inputs, [short_period, long_period])
@@ -561,7 +561,7 @@ module Tulirb
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param acceleration_factor_step [Numeric] Acceleration Factor Step.
     # @param acceleration_factor_maximum [Numeric] Acceleration Factor Maximum.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/psar)
     def psar(inputs, acceleration_factor_step:, acceleration_factor_maximum:)
       super(inputs, [acceleration_factor_step, acceleration_factor_maximum])
@@ -569,7 +569,7 @@ module Tulirb
 
     # Positive Volume Index.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/pvi)
     def pvi(inputs)
       super(inputs, [])
@@ -578,7 +578,7 @@ module Tulirb
     # Qstick.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/qstick)
     def qstick(inputs, period:)
       super(inputs, [period])
@@ -587,7 +587,7 @@ module Tulirb
     # Rate of Change.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/roc)
     def roc(inputs, period:)
       super(inputs, [period])
@@ -596,7 +596,7 @@ module Tulirb
     # Rate of Change Ratio.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/rocr)
     def rocr(inputs, period:)
       super(inputs, [period])
@@ -604,7 +604,7 @@ module Tulirb
 
     # Vector Round.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/round)
     def round(inputs)
       super(inputs, [])
@@ -613,7 +613,7 @@ module Tulirb
     # Relative Strength Index.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/rsi)
     def rsi(inputs, period:)
       super(inputs, [period])
@@ -621,7 +621,7 @@ module Tulirb
 
     # Vector Sine.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/sin)
     def sin(inputs)
       super(inputs, [])
@@ -629,7 +629,7 @@ module Tulirb
 
     # Vector Hyperbolic Sine.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/sinh)
     def sinh(inputs)
       super(inputs, [])
@@ -638,7 +638,7 @@ module Tulirb
     # Simple Moving Average.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/sma)
     def sma(inputs, period:)
       super(inputs, [period])
@@ -646,7 +646,7 @@ module Tulirb
 
     # Vector Square Root.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/sqrt)
     def sqrt(inputs)
       super(inputs, [])
@@ -655,7 +655,7 @@ module Tulirb
     # Standard Deviation Over Period.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/stddev)
     def stddev(inputs, period:)
       super(inputs, [period])
@@ -664,7 +664,7 @@ module Tulirb
     # Standard Error Over Period.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/stderr)
     def stderr(inputs, period:)
       super(inputs, [period])
@@ -675,7 +675,7 @@ module Tulirb
     # @param k_period [Numeric] K Period.
     # @param k_slowing_period [Numeric] K Slowing Period.
     # @param d_period [Numeric] D Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/stoch)
     def stoch(inputs, k_period:, k_slowing_period:, d_period:)
       super(inputs, [k_period, k_slowing_period, d_period])
@@ -684,7 +684,7 @@ module Tulirb
     # Stochastic RSI.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/stochrsi)
     def stochrsi(inputs, period:)
       super(inputs, [period])
@@ -692,7 +692,7 @@ module Tulirb
 
     # Vector Subtraction.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/sub)
     def sub(inputs)
       super(inputs, [])
@@ -701,7 +701,7 @@ module Tulirb
     # Sum Over Period.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/sum)
     def sum(inputs, period:)
       super(inputs, [period])
@@ -709,7 +709,7 @@ module Tulirb
 
     # Vector Tangent.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/tan)
     def tan(inputs)
       super(inputs, [])
@@ -717,7 +717,7 @@ module Tulirb
 
     # Vector Hyperbolic Tangent.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/tanh)
     def tanh(inputs)
       super(inputs, [])
@@ -726,7 +726,7 @@ module Tulirb
     # Triple Exponential Moving Average.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/tema)
     def tema(inputs, period:)
       super(inputs, [period])
@@ -734,7 +734,7 @@ module Tulirb
 
     # Vector Degree Conversion.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/todeg)
     def todeg(inputs)
       super(inputs, [])
@@ -742,7 +742,7 @@ module Tulirb
 
     # Vector Radian Conversion.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/torad)
     def torad(inputs)
       super(inputs, [])
@@ -750,7 +750,7 @@ module Tulirb
 
     # True Range.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/tr)
     def tr(inputs)
       super(inputs, [])
@@ -759,7 +759,7 @@ module Tulirb
     # Triangular Moving Average.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/trima)
     def trima(inputs, period:)
       super(inputs, [period])
@@ -768,7 +768,7 @@ module Tulirb
     # Trix.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/trix)
     def trix(inputs, period:)
       super(inputs, [period])
@@ -776,7 +776,7 @@ module Tulirb
 
     # Vector Truncate.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/trunc)
     def trunc(inputs)
       super(inputs, [])
@@ -785,7 +785,7 @@ module Tulirb
     # Time Series Forecast.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/tsf)
     def tsf(inputs, period:)
       super(inputs, [period])
@@ -793,7 +793,7 @@ module Tulirb
 
     # Typical Price.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/typprice)
     def typprice(inputs)
       super(inputs, [])
@@ -804,7 +804,7 @@ module Tulirb
     # @param short_period [Numeric] Short Period.
     # @param medium_period [Numeric] Medium Period.
     # @param long_period [Numeric] Long Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/ultosc)
     def ultosc(inputs, short_period:, medium_period:, long_period:)
       super(inputs, [short_period, medium_period, long_period])
@@ -813,7 +813,7 @@ module Tulirb
     # Variance Over Period.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/var)
     def var(inputs, period:)
       super(inputs, [period])
@@ -822,7 +822,7 @@ module Tulirb
     # Vertical Horizontal Filter.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/vhf)
     def vhf(inputs, period:)
       super(inputs, [period])
@@ -833,7 +833,7 @@ module Tulirb
     # @param short_period [Numeric] Short Period.
     # @param long_period [Numeric] Long Period.
     # @param alpha [Numeric] Alpha.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/vidya)
     def vidya(inputs, short_period:, long_period:, alpha:)
       super(inputs, [short_period, long_period, alpha])
@@ -842,7 +842,7 @@ module Tulirb
     # Annualized Historical Volatility.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/volatility)
     def volatility(inputs, period:)
       super(inputs, [period])
@@ -852,7 +852,7 @@ module Tulirb
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param short_period [Numeric] Short Period.
     # @param long_period [Numeric] Long Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/vosc)
     def vosc(inputs, short_period:, long_period:)
       super(inputs, [short_period, long_period])
@@ -861,7 +861,7 @@ module Tulirb
     # Volume Weighted Moving Average.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/vwma)
     def vwma(inputs, period:)
       super(inputs, [period])
@@ -869,7 +869,7 @@ module Tulirb
 
     # Williams Accumulation/Distribution.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/wad)
     def wad(inputs)
       super(inputs, [])
@@ -877,7 +877,7 @@ module Tulirb
 
     # Weighted Close Price.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/wcprice)
     def wcprice(inputs)
       super(inputs, [])
@@ -886,7 +886,7 @@ module Tulirb
     # Wilders Smoothing.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/wilders)
     def wilders(inputs, period:)
       super(inputs, [period])
@@ -895,7 +895,7 @@ module Tulirb
     # Williams %R.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/willr)
     def willr(inputs, period:)
       super(inputs, [period])
@@ -904,7 +904,7 @@ module Tulirb
     # Weighted Moving Average.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/wma)
     def wma(inputs, period:)
       super(inputs, [period])
@@ -913,7 +913,7 @@ module Tulirb
     # Zero-Lag Exponential Moving Average.
     # @param inputs [Array<Array<Numeric>>] 2d array of inputs.
     # @param period [Numeric] Period.
-    # @return [Array<Array<Numeric>>] 2d array of results.
+    # @return [Array<Array<Float>>, nil] 2d array of results. nil if the inputs are too short for the options.
     # @see Official TulipIndicators docs for detailed explanation and formular for this indicator function: (https://tulipindicators.org/zlema)
     def zlema(inputs, period:)
       super(inputs, [period])
