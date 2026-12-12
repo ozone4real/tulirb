@@ -1,5 +1,16 @@
 # Tulirb Changelog
 
+## [Unreleased]
+
+- Fixed a segmentation fault when an element of `inputs` is not an array (e.g. `Tulirb.sma([nil], period: 2)`). A `TypeError` is raised instead.
+- Fixed memory leaks in the C extension when a call raised (e.g. a `nil` in the inputs) or returned `nil` because the inputs were too short.
+- Inputs of different sizes now raise an `ArgumentError`. Previously, longer inputs were silently truncated to the size of the first input.
+- Options that are `NaN`, infinite or outside the integer range now raise an `ArgumentError`.
+- Options that give an indicator a negative lookback now raise an `ArgumentError` instead of returning more values than the inputs hold (`Tulirb.zlema` with a `period` below 3).
+- `Tulirb::INDICATORS_INFO` is now deeply frozen and includes the `output_names` of each indicator.
+- Documented that indicator methods return `nil` when the inputs are too short.
+- [internal] Added tests for invalid inputs and options.
+
 ## [1.0.0] - 2025-02-24
 
 - Fix all compiler warnings in C extension and ensure there are no memory leaks.
@@ -15,5 +26,3 @@
 ## [0.1.0] - 2023-12-31
 
 - Initial release
-
-## [Unreleased]

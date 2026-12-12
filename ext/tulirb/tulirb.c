@@ -1,20 +1,18 @@
 #include "tulirb.h"
 
-#ifdef TULIRB_SANITIZE
-#define TULIRB_MALLOC(size) malloc(size)
-#define TULIRB_FREE(ptr) free(ptr)
-#else
-#define TULIRB_MALLOC(size) xmalloc(size)
-#define TULIRB_FREE(ptr) xfree(ptr)
-#endif
+#include <limits.h>
+#include <math.h>
 
-static inline void xfree_ptr_arr(TI_REAL **, size_t);
-
-static inline VALUE ti_wrapper(VALUE inputs, VALUE opts, const char *indicator_name)
+static VALUE ti_wrapper(VALUE inputs, VALUE opts, const char *indicator_name)
 {
   Check_Type(inputs, T_ARRAY);
   Check_Type(opts, T_ARRAY);
   const ti_indicator_info *indicator = ti_find_indicator(indicator_name);
+
+  if (indicator == NULL)
+  {
+    rb_raise(rb_eRuntimeError, "Unknown indicator: %s", indicator_name);
+  }
 
   if (RARRAY_LEN(inputs) != indicator->inputs)
   {
@@ -26,43 +24,87 @@ static inline VALUE ti_wrapper(VALUE inputs, VALUE opts, const char *indicator_n
     rb_raise(rb_eArgError, "Invalid options size, expected: %i options", indicator->options);
   }
 
-  TI_REAL *options = (TI_REAL *)TULIRB_MALLOC(sizeof(TI_REAL[RARRAY_LEN(opts)]));
+  // Nothing in this function owns memory that has to be freed by hand when a
+  // type check or a numeric conversion raises: the options live on the stack
+  // and the working buffer is allocated with ALLOCV_N (see below).
+  TI_REAL options[TI_MAXINDPARAMS];
+  for (int i = 0; i < indicator->options; i++)
+  {
+    const double option = NUM2DBL(rb_ary_entry(opts, i));
+    // The indicators cast their options to int, which is undefined behaviour
+    // for NaN, Infinity and anything outside the range of an int.
+    if (!isfinite(option) || option > INT_MAX || option < INT_MIN)
+    {
+      rb_raise(rb_eArgError, "Invalid value for option: %s", indicator->option_names[i]);
+    }
+    options[i] = option;
+  }
 
-  for (int i = 0; i < RARRAY_LEN(opts); i++)
-    options[i] = NUM2DBL(rb_ary_entry(opts, i));
-
+  // A negative start means the indicator would produce more values than it is
+  // given and read before the beginning of its inputs. No valid combination
+  // of options does that.
   const int start = indicator->start(options);
+  if (start < 0)
+  {
+    rb_raise(rb_eArgError, "The combination of option values is invalid");
+  }
 
-  const int size = RARRAY_LEN(rb_ary_entry(inputs, 0));
-  const int output_length = size - start;
+  VALUE entries[TI_MAXINDPARAMS];
+  long size = 0;
+  for (int i = 0; i < indicator->inputs; i++)
+  {
+    entries[i] = rb_ary_entry(inputs, i);
+    Check_Type(entries[i], T_ARRAY);
+
+    if (i == 0)
+    {
+      size = RARRAY_LEN(entries[i]);
+    }
+    else if (RARRAY_LEN(entries[i]) != size)
+    {
+      rb_raise(rb_eArgError, "Invalid inputs, expected all inputs to have the same size");
+    }
+  }
+
+  if (size > INT_MAX)
+  {
+    rb_raise(rb_eArgError, "Invalid inputs size, inputs are too large");
+  }
+
+  const long output_length = size - start;
 
   if (output_length < 0)
     return Qnil;
 
-  TI_REAL **c_inputs = TULIRB_MALLOC(indicator->inputs * sizeof(TI_REAL *));
+  // One buffer holds every input followed by every output. ALLOCV_N puts it on
+  // the stack when it is small and otherwise in a buffer owned by the GC, so
+  // it is reclaimed either way if a conversion below raises.
+  const size_t inputs_length = (size_t)indicator->inputs * (size_t)size;
+  const size_t outputs_length = (size_t)indicator->outputs * (size_t)output_length;
+  const size_t buffer_length = inputs_length + outputs_length + 1;
+  VALUE buffer_holder = 0;
+  TI_REAL *buffer = ALLOCV_N(TI_REAL, buffer_holder, buffer_length);
+
+  const TI_REAL *c_inputs[TI_MAXINDPARAMS];
   for (int i = 0; i < indicator->inputs; i++)
   {
-    TI_REAL *c_entry = TULIRB_MALLOC(sizeof(TI_REAL[size]));
-    VALUE entry = rb_ary_entry(inputs, i);
-    for (int j = 0; j < size; j++)
+    TI_REAL *c_entry = buffer + (size_t)i * (size_t)size;
+    for (long j = 0; j < size; j++)
     {
-      c_entry[j] = NUM2DBL(rb_ary_entry(entry, j));
+      c_entry[j] = NUM2DBL(rb_ary_entry(entries[i], j));
     }
     c_inputs[i] = c_entry;
   }
 
-  TI_REAL **outputs = TULIRB_MALLOC(indicator->outputs * sizeof(TI_REAL *));
+  TI_REAL *outputs[TI_MAXINDPARAMS];
   for (int i = 0; i < indicator->outputs; i++)
-    outputs[i] = TULIRB_MALLOC(sizeof(TI_REAL[output_length]));
+    outputs[i] = buffer + inputs_length + (size_t)i * (size_t)output_length;
 
-  int error = indicator->indicator(size, (const TI_REAL *const *)c_inputs, options, outputs);
+  const int error = indicator->indicator((int)size, c_inputs, options, outputs);
 
-  xfree_ptr_arr(c_inputs, indicator->inputs);
-  TULIRB_FREE(options);
-
-  if (error == TI_INVALID_OPTION)
+  if (error != TI_OKAY)
   {
-    xfree_ptr_arr(outputs, indicator->outputs);
+    ALLOCV_END(buffer_holder);
     rb_raise(rb_eArgError, "The combination of option values is invalid");
   }
 
@@ -70,22 +112,15 @@ static inline VALUE ti_wrapper(VALUE inputs, VALUE opts, const char *indicator_n
   for (int i = 0; i < indicator->outputs; i++)
   {
     VALUE output = rb_ary_new_capa(output_length);
-    for (int j = 0; j < output_length; j++)
+    for (long j = 0; j < output_length; j++)
     {
       rb_ary_push(output, DBL2NUM(outputs[i][j]));
     }
     rb_ary_push(ret, output);
   }
 
-  xfree_ptr_arr(outputs, indicator->outputs);
+  ALLOCV_END(buffer_holder);
   return ret;
-}
-
-static inline void xfree_ptr_arr(TI_REAL **ptr, size_t size)
-{
-  for (size_t i = 0; i < size; i++)
-    TULIRB_FREE(ptr[i]);
-  TULIRB_FREE(ptr);
 }
 
 // Alphabetical order
@@ -610,38 +645,43 @@ static VALUE rb_tulip_zlema(VALUE self, VALUE inputs, VALUE opts)
   return ti_wrapper(inputs, opts, "zlema");
 }
 
-static inline VALUE parameterize(char *str)
+static VALUE parameterize(char *str)
 {
-  return rb_funcall(rb_str_new2(str), rb_intern("gsub"), 2, rb_str_new2(" "), rb_str_new2("_"));
+  VALUE name = rb_funcall(rb_str_new2(str), rb_intern("gsub"), 2, rb_str_new2(" "), rb_str_new2("_"));
+  return rb_obj_freeze(name);
 }
 
-static inline VALUE rb_indicators_info(void)
+static VALUE names_ary(char *const *names, int count)
+{
+  VALUE ary = rb_ary_new_capa(count);
+  for (int i = 0; i < count; i++)
+  {
+    rb_ary_push(ary, parameterize(names[i]));
+  }
+  return rb_obj_freeze(ary);
+}
+
+static VALUE rb_indicators_info(void)
 {
   VALUE ret = rb_hash_new();
   for (size_t i = 0; i < TI_INDICATOR_COUNT; i++)
   {
     VALUE indicators_hash = rb_hash_new();
-    const ti_indicator_info indicator = ti_indicators[i];
-    VALUE opts_ary = rb_ary_new();
-    VALUE input_names_ary = rb_ary_new();
+    const ti_indicator_info *indicator = &ti_indicators[i];
 
-    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("full_name")), rb_str_new2(indicator.full_name));
-    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("inputs")), INT2NUM(indicator.inputs));
-    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("outputs")), INT2NUM(indicator.outputs));
-    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("options")), opts_ary);
-    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("input_names")), input_names_ary);
-    for (int i = 0; i < indicator.options; i++)
-    {
-      rb_ary_push(opts_ary, parameterize(indicator.option_names[i]));
-    };
-    for (int i = 0; i < indicator.inputs; i++)
-    {
-      rb_ary_push(input_names_ary, parameterize(indicator.input_names[i]));
-    };
-    rb_hash_aset(ret, ID2SYM(rb_intern(indicator.name)), indicators_hash);
+    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("full_name")), rb_obj_freeze(rb_str_new2(indicator->full_name)));
+    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("inputs")), INT2NUM(indicator->inputs));
+    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("outputs")), INT2NUM(indicator->outputs));
+    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("options")),
+                 names_ary(indicator->option_names, indicator->options));
+    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("input_names")),
+                 names_ary(indicator->input_names, indicator->inputs));
+    rb_hash_aset(indicators_hash, ID2SYM(rb_intern("output_names")),
+                 names_ary(indicator->output_names, indicator->outputs));
+    rb_hash_aset(ret, ID2SYM(rb_intern(indicator->name)), rb_obj_freeze(indicators_hash));
   }
   return rb_obj_freeze(ret);
-};
+}
 
 void Init_tulirb(void)
 {
