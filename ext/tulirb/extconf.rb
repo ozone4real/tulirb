@@ -5,7 +5,7 @@ require "mkmf"
 if ENV["SANITIZE"] == "true"
   CONFIG["optflags"] = "-O0"
   CONFIG["debugflags"] = "-ggdb3"
-  $CFLAGS << " -fsanitize=address -fno-omit-frame-pointer -fno-optimize-sibling-calls -DTULIRB_SANITIZE=1"
+  $CFLAGS << " -fsanitize=address -fno-omit-frame-pointer -fno-optimize-sibling-calls"
   $LDFLAGS << " -fsanitize=address -fno-omit-frame-pointer -fno-optimize-sibling-calls"
 end
 
