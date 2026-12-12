@@ -63,7 +63,9 @@ Bug reports and pull requests are welcome on GitHub at https://github.com/ozone4
 
 ## License
 
-The gem is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).
+The Ruby wrapper (everything in this repository except `ext/tulirb/tiamalgamation.c`) is available as open source under the terms of the [MIT License](LICENSE.txt).
+
+The gem bundles [Tulip Indicators](https://tulipindicators.org/) (`ext/tulirb/tiamalgamation.c`, Copyright (c) 2010-2018 Tulip Charts LLC), which is compiled into the extension and is licensed under the [GNU Lesser General Public License](licenses/tulipindicators/COPYING.LESSER), version 3 or later. The LGPL adds permissions to the [GNU General Public License](licenses/tulipindicators/COPYING), so a copy of both is included in `licenses/tulipindicators`. If you distribute software that includes this gem, the terms of the LGPL apply to that part of it.
 
 ## Code of Conduct
 

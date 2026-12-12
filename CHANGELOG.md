@@ -1,5 +1,9 @@
 # Tulirb Changelog
 
+## [Unreleased]
+
+- Corrected the licence information. The gem is now declared as `MIT` and `LGPL-3.0-or-later`, because it bundles Tulip Indicators, which is licensed under the LGPL. The LGPL and GPL texts are now shipped in `licenses/tulipindicators`, and the README explains which licence covers what. No code has changed licence.
+
 ## [1.1.0] - 2026-12-12
 
 - Dropped support for Ruby 2.7. Ruby 3.0 or newer is now required. Ruby 4.0 is now tested in CI.

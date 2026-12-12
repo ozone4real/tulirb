@@ -14,7 +14,8 @@ Gem::Specification.new do |spec|
     Build tools for financial trading, data analytics, e.t.c in Ruby
   DESCRIPTION
   spec.homepage = "https://github.com/ozone4real/tulirb"
-  spec.license = "MIT"
+  # The wrapper is MIT. The bundled Tulip Indicators (ext/tulirb/tiamalgamation.c) is LGPL-3.0-or-later.
+  spec.licenses = %w[MIT LGPL-3.0-or-later]
   spec.required_ruby_version = ">= 3.0.0"
 
   spec.metadata["homepage_uri"] = spec.homepage
